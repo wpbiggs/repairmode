@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { env, hasSupabaseEnv } from "@/lib/env";
 
-export async function proxy(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   if (!hasSupabaseEnv()) {
     return NextResponse.next({ request });
   }
